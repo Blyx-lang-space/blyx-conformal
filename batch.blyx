@@ -1,0 +1,27 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use conformal;
+
+pub fn conformal_batch_header() -> str { "prediction\tradius" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn conformal_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 2 { return [-1]; }
+    let raw_prediction = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_prediction) { return [1]; }
+    let prediction = text_number(raw_prediction);
+    let raw_radius = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_radius) { return [2]; }
+    let radius = text_number(raw_radius);
+    let result = cf_interval(prediction, radius);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

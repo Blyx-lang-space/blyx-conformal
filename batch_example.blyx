@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(conformal_batch_header());
+    println!(conformal_batch_record("20\t2"));
+    println!(conformal_batch_record("-1\t0.5"));
+}

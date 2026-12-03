@@ -84,3 +84,10 @@ To call the 14 checks from your own Blyx test program, import `vendor::conformal
 The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
 
 <!-- /blyx-installation-check -->
+
+<!-- blyx-batch-api -->
+## Batch records
+
+Import `vendor::conformal::batch` and call `conformal_batch_record(row)` to apply `cf_interval` to one tab-separated record. The columns, in order, are `prediction`, `radius`. Numeric vector fields use comma-separated finite numbers or `[]`. The result starts with zero followed by the operation's numeric output. Boolean decisions use 1 and 0. A positive first value gives the one-based index of a malformed field. Status −1 identifies the wrong column count and −2 an empty vector result from the domain operation.
+
+To process a UTF-8 file, run `blyxc native-run vendor/conformal/batch_cli.blyx -- vendor/conformal/batch_sample.tsv` from the extracted Nest package. The first line must match `conformal_batch_header()`. Every following physical line produces its line number, status and any output fields. The command continues past rejected rows, then exits with 0 for success, 1 for row errors, or 2 for an incorrect header or missing file. It reads one file into memory.
