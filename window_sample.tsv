@@ -1,0 +1,3 @@
+trace_id	radius	prediction
+request-42	2	20
+request-42	0.5	-1

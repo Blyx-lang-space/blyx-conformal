@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = conformal_bind_columns("trace_id\tradius\tprediction");
+    let result = conformal_bound_record(binding, "request-42\t2\t20");
+    println!("Bound result");
+    println!(result);
+}
